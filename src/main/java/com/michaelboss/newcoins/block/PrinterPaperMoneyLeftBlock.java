@@ -59,9 +59,15 @@ public class PrinterPaperMoneyLeftBlock extends BaseEntityBlock {
     @Override
     public void setPlacedBy(Level level, @NotNull BlockPos pos, @NotNull BlockState state, LivingEntity placer, @NotNull ItemStack stack) {
         if (!level.isClientSide) {
-            level.setBlock(pos.south(),
-                    ModBlocks.PRINTER_PAPER_MONEY_BLOCK.get().defaultBlockState().setValue(PrinterPaperMoneyRightBlock.FACING, state.getValue(FACING)),
-                    3);
+            Direction facing = state.getValue(FACING);
+
+            level.setBlock(
+                    pos.relative(facing.getClockWise()),
+                    ModBlocks.PRINTER_PAPER_MONEY_RIGHT_BLOCK.get()
+                            .defaultBlockState()
+                            .setValue(PrinterPaperMoneyRightBlock.FACING, facing),
+                    3
+            );
         }
     }
 
@@ -72,7 +78,8 @@ public class PrinterPaperMoneyLeftBlock extends BaseEntityBlock {
 
     @Override
     public @NotNull BlockState updateShape(@NotNull BlockState state, @NotNull Direction direction, @NotNull BlockState neighborState, @NotNull LevelAccessor level, @NotNull BlockPos pos, @NotNull BlockPos neighborPos) {
-        if (direction == Direction.SOUTH && !neighborState.is(ModBlocks.PRINTER_PAPER_MONEY_BLOCK.get())) {
+        if (direction == state.getValue(FACING).getClockWise()
+                && !neighborState.is(ModBlocks.PRINTER_PAPER_MONEY_RIGHT_BLOCK.get())) {
             level.removeBlock(pos, false);
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
@@ -127,10 +134,10 @@ public class PrinterPaperMoneyLeftBlock extends BaseEntityBlock {
                 Containers.dropContents(level, pos, printer);
 
             Direction facing = state.getValue(FACING);
-            BlockPos otherPos = pos.relative(facing.getClockWise());
+            BlockPos rightPos = pos.relative(facing.getClockWise());
 
-            if (level.getBlockState(otherPos).is(this))
-                level.destroyBlock(otherPos, false);
+            if (level.getBlockState(rightPos).is(ModBlocks.PRINTER_PAPER_MONEY_RIGHT_BLOCK.get()))
+                level.destroyBlock(rightPos, false);
         }
 
         super.onRemove(state, level, pos, newState, movedByPiston);
