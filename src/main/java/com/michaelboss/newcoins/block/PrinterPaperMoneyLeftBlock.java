@@ -130,7 +130,7 @@ public class PrinterPaperMoneyLeftBlock extends BaseEntityBlock {
         if (!state.is(newState.getBlock())) {
             BlockEntity blockEntity = level.getBlockEntity(pos);
 
-            if (blockEntity instanceof PrinterPaperMoneyBlockEntity printer)
+            if (!level.isClientSide && blockEntity instanceof PrinterPaperMoneyBlockEntity printer)
                 Containers.dropContents(level, pos, printer);
 
             Direction facing = state.getValue(FACING);
