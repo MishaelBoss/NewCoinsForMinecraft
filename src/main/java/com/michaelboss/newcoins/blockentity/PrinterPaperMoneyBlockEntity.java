@@ -25,8 +25,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoAnimatable;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class PrinterPaperMoneyBlockEntity extends BlockEntity implements MenuProvider, Container {
+public class PrinterPaperMoneyBlockEntity extends BlockEntity implements MenuProvider, Container, GeoAnimatable {
     private static final int PAPER_SLOT = 0;
     private static final int DYE_SLOT = 1;
     private static final int TEMPLATE_SLOT = 2;
@@ -41,6 +46,8 @@ public class PrinterPaperMoneyBlockEntity extends BlockEntity implements MenuPro
 
     private final SimpleContainer items = new SimpleContainer(5);
     private final ContainerData data = new SimpleContainerData(4);
+
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     private boolean canProcessStageOne() {
         ItemStack paper = getItem(PAPER_SLOT);
@@ -352,5 +359,19 @@ public class PrinterPaperMoneyBlockEntity extends BlockEntity implements MenuPro
         }
 
         updateData();
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return this.cache;
+    }
+
+    @Override
+    public double getTick(Object object) {
+        return this.level != null ? this.level.getGameTime() : 0.0;
     }
 }

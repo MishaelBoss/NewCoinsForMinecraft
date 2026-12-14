@@ -1,3 +1,6 @@
 {
-  "parent": "newcoins:block/printer_paper_money_block"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "newcoins:item/printer_paper_money_block"
+  }
 }

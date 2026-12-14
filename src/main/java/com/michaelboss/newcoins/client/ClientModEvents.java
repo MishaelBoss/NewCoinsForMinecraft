@@ -3,6 +3,7 @@ package com.michaelboss.newcoins.client;
 import com.michaelboss.newcoins.client.gui.*;
 import com.michaelboss.newcoins.client.renderer.BankCardPrintingMachineBlockRender;
 import com.michaelboss.newcoins.client.renderer.CoinageBlockRenderer;
+import com.michaelboss.newcoins.client.renderer.PrinterPaperMoneyBlockRenderer;
 import com.michaelboss.newcoins.registry.ModBlockEntities;
 import com.michaelboss.newcoins.registry.ModMenus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -27,5 +28,6 @@ public class ClientModEvents {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.COINAGE_BLOCK_ENTITY.get(), context -> new CoinageBlockRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.BANK_CARD_PRINTING_MACHINE_BLOCK_ENTITY.get(), context -> new BankCardPrintingMachineBlockRender());
+        event.registerBlockEntityRenderer(ModBlockEntities.PRINTER_PAPER_MONEY_BLOCK_ENTITY.get(), context -> new PrinterPaperMoneyBlockRenderer());
     }
 }
