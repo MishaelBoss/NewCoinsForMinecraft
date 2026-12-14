@@ -1,0 +1,15 @@
+{
+  "block.coinage_block.craft": {
+    "subtitle": "subtitles.newcoins.block.coinage_block.craft",
+    "sounds": [
+      "newcoins:block/coinage_craft"
+    ]
+  },
+  "block.coinage_block.finish": {
+    "subtitle": "subtitles.newcoins.block.coinage_block.finish",
+    "sounds": [
+      "newcoins:block/coinage_finish_01",
+      "newcoins:block/coinage_finish_02"
+    ]
+  }
+}

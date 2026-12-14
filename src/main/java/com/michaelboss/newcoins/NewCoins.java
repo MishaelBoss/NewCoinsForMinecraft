@@ -33,6 +33,7 @@ public class NewCoins {
         modEventBus.register(ClientModEvents.class);
         ModBlockEntities.register(modEventBus);
 
+        ModSounds.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
         ModCreativeModeTabs.register(modEventBus);

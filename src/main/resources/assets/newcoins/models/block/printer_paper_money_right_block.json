@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "newcoins:block/printer_paper_money",
+    "particle": "newcoins:block/printer_paper_money"
+  }
+}

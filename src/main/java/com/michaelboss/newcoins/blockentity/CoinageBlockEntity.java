@@ -4,12 +4,14 @@ import com.michaelboss.newcoins.block.CoinageBlock;
 import com.michaelboss.newcoins.registry.ModBlockEntities;
 import com.michaelboss.newcoins.registry.ModItems;
 import com.michaelboss.newcoins.menu.CoinageMenu;
+import com.michaelboss.newcoins.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
@@ -75,6 +77,9 @@ public class CoinageBlockEntity extends BlockEntity implements MenuProvider, Con
                 be.data.set(0, be.progress);
                 be.data.set(1, be.maxProgress);
 
+                if (be.progress % 10 == 0 && be.progress < be.maxProgress)
+                    level.playSound(null, pos, ModSounds.COINAGE_CRAFT.get(), SoundSource.BLOCKS, 0.7F, 0.9F + level.random.nextFloat() * 0.2F);
+
                 if (be.progress >= be.maxProgress) {
                     ItemStack result = be.createResult(input);
                     if(!result.isEmpty()){
@@ -88,6 +93,8 @@ public class CoinageBlockEntity extends BlockEntity implements MenuProvider, Con
                     }
                     input.shrink(1);
                     be.setItem(0, input);
+
+                    level.playSound(null, pos, ModSounds.COINAGE_FINISH.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 
                     be.progress = 0;
                     be.data.set(0, 0);

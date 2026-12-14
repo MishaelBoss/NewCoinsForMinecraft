@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "newcoins:block/printer_paper_money_right_block" },
+    "facing=east": { "model": "newcoins:block/printer_paper_money_right_block" },
+    "facing=south": { "model": "newcoins:block/printer_paper_money_right_block" },
+    "facing=west": { "model": "newcoins:block/printer_paper_money_right_block" }
+  }
+}
