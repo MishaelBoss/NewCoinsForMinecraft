@@ -74,11 +74,11 @@ public class PrinterPaperMoneyRightBlock extends Block {
 
     @Override
     protected void onRemove(BlockState state, @NotNull Level level, @NotNull BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (!state.is(newState.getBlock())) {
+        if (!level.isClientSide && !state.is(newState.getBlock())) {
             BlockPos mainPos = getMainPos(state, pos);
 
             if (level.getBlockState(mainPos).is(ModBlocks.PRINTER_PAPER_MONEY_BLOCK.get())) {
-                level.destroyBlock(mainPos, false);
+                level.destroyBlock(mainPos, true);
             }
         }
 
