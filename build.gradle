@@ -39,6 +39,7 @@ repositories {
         url = "https://blamejared.com"
         content {
             includeGroup("mezz.jei")
+            includeGroup("net.mezzdev.config")
         }
     }*/
     maven {
@@ -163,8 +164,10 @@ dependencies {
 //    compileOnly "mezz.jei:jei-1.21.1-common-api:19.76.1.484"
 //    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:19.76.1.484"
 //    runtimeOnly "mezz.jei:jei-1.21.1-neoforge:19.76.1.484"
+//    runtimeOnly "net.mezzdev.config:mezz_config-1.21.1-neoforge:0.7.4"
 
     implementation files("libs/jei-1.21.1-neoforge-19.76.1.484.jar")
+    implementation files("libs/mezz_config-1.21.1-neoforge-0.7.4-standalone.jar")
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
