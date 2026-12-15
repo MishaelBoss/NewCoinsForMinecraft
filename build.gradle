@@ -34,6 +34,13 @@ repositories {
             includeGroup("software.bernie.geckolib")
         }
     }
+/*    maven {
+        name = "Jared's maven"
+        url = "https://blamejared.com"
+        content {
+            includeGroup("mezz.jei")
+        }
+    }*/
     maven {
         name = "ModMaven"
         url = "https://modmaven.dev"
@@ -46,6 +53,8 @@ base {
 
 // Mojang ships Java 21 to end users in 1.21.1, so mods should target Java 21.
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+def modID = project.property('mod_id') as String
 
 neoForge {
     // Specify the version of NeoForge to use.
@@ -66,13 +75,13 @@ neoForge {
             client()
 
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', modID
         }
 
         server {
             server()
             programArgument '--nogui'
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', modID
         }
 
         // This run config launches GameTestServer and runs all registered gametests, then exits.
@@ -80,7 +89,7 @@ neoForge {
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
             type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', modID
         }
 
         data {
@@ -90,7 +99,7 @@ neoForge {
             // gameDirectory = project.file('run-data')
 
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
-            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+            programArguments.addAll '--mod', modID, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
         // applies to all the run configs above
@@ -149,13 +158,13 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
-    implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.1"
+    implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6"
 
-//    compileOnly "mezz.jei:jei-1.21.1-common-api:19.27.0.346"
-//    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:19.27.0.346"
-//    runtimeOnly "mezz.jei:jei-1.21.1-neoforge:19.27.0.346"
+//    compileOnly "mezz.jei:jei-1.21.1-common-api:19.76.1.484"
+//    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:19.76.1.484"
+//    runtimeOnly "mezz.jei:jei-1.21.1-neoforge:19.76.1.484"
 
-    implementation files("libs/jei-1.21.1-neoforge-19.27.0.346.jar")
+    implementation files("libs/jei-1.21.1-neoforge-19.76.1.484.jar")
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
