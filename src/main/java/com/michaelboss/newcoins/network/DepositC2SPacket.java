@@ -34,10 +34,16 @@ public record DepositC2SPacket() implements CustomPacketPayload {
                 if (cardStack.isEmpty()) return;
 
                 int totalCollected = 0;
+                boolean[] depositedSlot = new boolean[6];
+
                 for (int slot = 0; slot <= 5; slot++) {
                     ItemStack coinStack = be.getItem(slot);
                     if (!coinStack.isEmpty() && coinStack.getItem() instanceof CurrencyItem currencyItem) {
-                        totalCollected += (currencyItem.getValue(cardStack) * coinStack.getCount());
+                        int stackValue = currencyItem.getValue(coinStack) * coinStack.getCount();
+                        if (stackValue > 0) {
+                            totalCollected += stackValue;
+                            depositedSlot[slot] = true;
+                        }
                     }
                 }
 
@@ -47,7 +53,9 @@ public record DepositC2SPacket() implements CustomPacketPayload {
                 CardItem.setDeposit(cardStack, newBalance);
 
                 for (int slot = 0; slot <= 5; slot++) {
-                    be.setItem(slot, ItemStack.EMPTY);
+                    if (depositedSlot[slot]) {
+                        be.setItem(slot, ItemStack.EMPTY);
+                    }
                 }
 
                 be.setChanged();
